@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos para Xbox</title>
+    <link rel="stylesheet" href="css.js/inicio.css">
+    <link rel="stylesheet" href="css.js/Xbox.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <div class="logo"><i class="fa-solid fa-gamepad"></i> Juegos</div>
+            <ul>
+                <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="tienda.html"><i class="fa-solid fa-store"></i> Tienda</a></li>
+                <li><a href="Tarjetas de Regalo.html"><i class="fa-solid fa-gift"></i> Regalos</a></li>
+                <li><a href="puntos de juego.html"><i class="fa-solid fa-coins"></i> Puntos</a></li>
+                <li><a href="Xbox.html"><i class="fa-brands fa-xbox"></i> Xbox</a></li>
+                 <li><a href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+                <li><a href="ayuda.html"><i class="fa-solid fa-circle-info"></i> Ayuda</a></li>
+            </ul>
+            <div class="search">
+                <input type="text" placeholder="Buscar juegos...">
+            </div>
+            <div class="login">
+                <a href="#"><i class="fa-solid fa-user"></i> Iniciar Sesión / Registro</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="xbox-section">
+            <h2><i class="fa-brands fa-xbox"></i> Juegos y Productos para Xbox</h2>
+            <p><i class="fa-solid fa-bag-shopping"></i> Explora nuestra selección exclusiva de juegos y accesorios.</p>
+
+            <div class="xbox-grid">
+                <div class="xbox-card">
+                    <img src="img/halo-infinite-4k-5y2ntgk0d2evtb37.webp" alt="Halo Infinite">
+                    <p><i class="fa-solid fa-gamepad"></i> Halo Infinite - $59.99</p>
+                    <button onclick="openForm('Halo Infinite', 59.99)">Comprar</button>
+                </div>
+                <div class="xbox-card">
+                    <img src="img/forza-horizon-5.webp" alt="Forza Horizon 5">
+                    <p><i class="fa-solid fa-car"></i> Forza Horizon 5 - $49.99</p>
+                    <button onclick="openForm('Forza Horizon 5', 49.99)">Comprar</button>
+                </div>
+                <div class="xbox-card">
+                    <img src="img/gears-of-war-5-characters-looking-at-the-camera-cropped.webp" alt="Gears of War 5">
+                    <p><i class="fa-solid fa-gun"></i> Gears of War 5 - $39.99</p>
+                    <button onclick="openForm('Gears of War 5', 39.99)">Comprar</button>
+                </div>
+                <div class="xbox-card">
+                    <img src="img/contrl.webp" alt="Control Xbox Series X">
+                    <p><i class="fa-solid fa-gamepad-modern"></i> Control Xbox - $59.99</p>
+                    <button onclick="openForm('Control Xbox', 59.99)">Comprar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de pago -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeForm()">&times;</span>
+            <h2>Formulario de Pago</h2>
+            <p id="itemInfo"></p>
+            <form>
+                <input type="text" placeholder="Nombre Completo" required>
+                <input type="email" placeholder="Correo Electrónico" required>
+                <input type="text" placeholder="Número de Tarjeta" maxlength="16" required>
+                <input type="text" placeholder="MM/AA" maxlength="5" required>
+                <input type="text" placeholder="CVC" maxlength="3" required>
+                <button type="submit">Pagar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openForm(item, price) {
+            document.getElementById("paymentModal").style.display = "block";
+            document.getElementById("itemInfo").innerText = `${item} - $${price}`;
+        }
+        function closeForm() {
+            document.getElementById("paymentModal").style.display = "none";
+        }
+        window.onclick = function(event) {
+            const modal = document.getElementById("paymentModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

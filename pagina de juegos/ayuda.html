@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - Xbox Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0e0e0e;
+            color: #fff;
+        }
+
+        header {
+            background-color: #1a1a1a;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #00ff00;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00ff00;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #1c1c1c;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.15);
+        }
+
+        h2 {
+            color: #00ff00;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .faq {
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            background-color: #2a2a2a;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background-color: #333;
+        }
+
+        .faq-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #00ff00;
+        }
+
+        .faq-item p {
+            font-size: 0.95rem;
+            color: #ddd;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fa-brands fa-xbox"></i> Xbox Store</div>
+        <nav>
+            <ul>
+                <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="tienda.html"><i class="fa-solid fa-store"></i> Tienda</a></li>
+                <li><a href="Xbox.html"><i class="fa-brands fa-xbox"></i> Xbox</a></li>
+                <li><a href="Tarjetas de Regalo.html"><i class="fa-solid fa-gift"></i> Regalos</a></li>
+                <li><a href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+                <li><a href="ayuda.html"><i class="fa-solid fa-circle-info"></i> Ayuda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2><i class="fa-solid fa-circle-question"></i> Centro de Ayuda</h2>
+
+        <div class="faq">
+            <div class="faq-item">
+                <h3><i class="fa-solid fa-user-lock"></i> ¿Cómo recupero mi contraseña?</h3>
+                <p>Haz clic en “Iniciar sesión” y selecciona “¿Olvidaste tu contraseña?”. Sigue los pasos para restablecerla mediante tu correo electrónico.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3><i class="fa-solid fa-credit-card"></i> ¿Qué métodos de pago aceptan?</h3>
+                <p>Aceptamos tarjetas de crédito, débito, PayPal y tarjetas de regalo de Xbox Store.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3><i class="fa-solid fa-box-open"></i> ¿Dónde está mi pedido?</h3>
+                <p>Inicia sesión, dirígete a tu perfil y selecciona “Mis pedidos” para ver el estado actual y el historial.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3><i class="fa-solid fa-rotate-left"></i> ¿Puedo hacer devoluciones?</h3>
+                <p>Sí, puedes solicitar una devolución dentro de los 7 días si no has utilizado el producto digital. Contáctanos para más detalles.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3><i class="fa-solid fa-headset"></i> ¿Cómo contacto al soporte?</h3>
+                <p>Puedes escribirnos desde la <a href="contacto.html" style="color:#00ff00;">página de contacto</a> o enviarnos un correo a soporte@xboxstore.com.do</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

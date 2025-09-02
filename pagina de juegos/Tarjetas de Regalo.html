@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarjetas de Regalo</title>
+  <link rel="stylesheet" href="css.js/inicio.css" />
+  <link rel="stylesheet" href="css.js/targeta.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo"><i class="fa-solid fa-gamepad"></i> Juegos</div>
+      <ul>
+        <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+        <li><a href="tienda.html"><i class="fa-solid fa-store"></i> Tienda</a></li>
+        <li><a href="Tarjetas de Regalo.html"><i class="fa-solid fa-gift"></i> Regalos</a></li>
+        <li><a href="puntos de juego.html"><i class="fa-solid fa-coins"></i> Puntos</a></li>
+        <li><a href="Xbox.html"><i class="fa-brands fa-xbox"></i> Xbox</a></li>
+         <li><a href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+                <li><a href="ayuda.html"><i class="fa-solid fa-circle-info"></i> Ayuda</a></li>
+      </ul>
+      <div class="search">
+        <input type="text" placeholder="Buscar juegos..." />
+      </div>
+      <div class="login">
+        <a href="#">Iniciar Sesión / Registro</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tarjetas-section">
+      <h2><i class="fa-solid fa-gift"></i> Tarjetas de Regalo</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <i class="fa-solid fa-dollar-sign icono"></i>
+          <img src="img/targeta1.webp" alt="Tarjeta de $20" />
+          <p>Tarjeta de $20</p>
+          <button onclick="abrirModal('20')">Comprar</button>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-gem icono"></i>
+          <img src="img/targeta2.webp" alt="Tarjeta de $50" />
+          <p>Tarjeta de $50</p>
+          <button onclick="abrirModal('50')">Comprar</button>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-star icono"></i>
+          <img src="img/targeta3.webp" alt="Tarjeta de $100" />
+          <p>Tarjeta de $100</p>
+          <button onclick="abrirModal('100')">Comprar</button>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-crown icono"></i>
+          <img src="img/targeta4.webp" alt="Tarjeta de $200" />
+          <p>Tarjeta de $200</p>
+          <button onclick="abrirModal('200')">Comprar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de pago -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal()">&times;</span>
+      <h3>Confirmar compra</h3>
+      <p>¿Deseas comprar la tarjeta de <span id="valorTarjeta"></span> USD?</p>
+      <button class="confirmar">Confirmar</button>
+    </div>
+  </div>
+
+  <script>
+    function abrirModal(valor) {
+      document.getElementById('valorTarjeta').textContent = `$${valor}`;
+      document.getElementById('modal').style.display = 'block';
+    }
+
+    function cerrarModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    window.onclick = function (e) {
+      if (e.target == document.getElementById('modal')) {
+        cerrarModal();
+      }
+    }
+  </script>
+</body>
+</html>

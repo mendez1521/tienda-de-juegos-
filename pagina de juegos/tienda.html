@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tienda de Juegos</title>
+    <link rel="stylesheet" href="css.js/inicio.css">
+    <link rel="stylesheet" href="css.js/tienda.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <div class="logo"><i class="fa-solid fa-gamepad"></i> Juegos</div>
+            <ul>
+                <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="tienda.html"><i class="fa-solid fa-store"></i> Tienda</a></li>
+                <li><a href="Tarjetas de Regalo.html"><i class="fa-solid fa-gift"></i> Regalos</a></li>
+                <li><a href="puntos de juego.html"><i class="fa-solid fa-coins"></i> Puntos</a></li>
+                <li><a href="Xbox.html"><i class="fa-brands fa-xbox"></i> Xbox</a></li>
+                 <li><a href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+                <li><a href="ayuda.html"><i class="fa-solid fa-circle-info"></i> Ayuda</a></li>
+            </ul>
+            <div class="search">
+                <input type="text" placeholder="Buscar juegos...">
+            </div>
+            <div class="login">
+                <a href="#">Iniciar Sesión / Registro</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="tienda-section">
+            <h2>Catálogo de Juegos</h2>
+            <div class="games-grid">
+                <div class="game">
+                    <img src="img/91e3b1ed148b762cd3d56d976c679b15.webp" alt="Call of Duty">
+                    <h3>Call of Duty</h3>
+                    <p class="price">$59.99</p>
+                    <button>Comprar</button>
+                </div>
+                <div class="game">
+                    <img src="img/rubkle.webp" alt="Roblox">
+                    <h3>Roblox</h3>
+                    <p class="price">$29.99</p>
+                    <button>Comprar</button>
+                </div>
+                <div class="game">
+                    <img src="img/for.webp" alt="Fortnite">
+                    <h3>Fortnite</h3>
+                    <p class="price">$19.99</p>
+                    <button>Comprar</button>
+                </div>
+                <div class="game">
+                    <img src="img/gta.webp" alt="GTA V">
+                    <h3>GTA V</h3>
+                    <p class="price">$49.99</p>
+                    <button>Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="payment-methods">
+            <h2>Métodos de Pago Aceptados</h2>
+            <div class="methods">
+                <i class="fa-brands fa-cc-paypal"></i>
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+            </div>
+            <p>Pagos seguros y rápidos a través de tus plataformas favoritas.</p>
+        </section>
+
+        <section class="benefits">
+            <h2>¿Por qué comprar con nosotros?</h2>
+            <ul>
+                <li><i class="fa-solid fa-shield-halved"></i> Seguridad garantizada en cada compra</li>
+                <li><i class="fa-solid fa-bolt"></i> Entrega instantánea digital</li>
+                <li><i class="fa-solid fa-headset"></i> Soporte 24/7</li>
+            </ul>
+        </section>
+        
+    </main>
+    <!-- Modal de Pago -->
+<div id="formularioPago" class="modal">
+    <div class="modal-contenido">
+        <span class="cerrar">&times;</span>
+        <h2>Finalizar Compra</h2>
+        <form id="pagoForm">
+            <label for="juegoSeleccionado">Juego:</label>
+            <input type="text" id="juegoSeleccionado" readonly><br><br>
+
+            <label for="cantidad">Cantidad:</label>
+            <input type="number" id="cantidad" min="1" value="1" required><br><br>
+
+            <label>Método de Pago:</label><br>
+            <input type="radio" name="metodo" value="PayPal" required> PayPal<br>
+            <input type="radio" name="metodo" value="Tarjeta de Crédito"> Tarjeta de Crédito<br><br>
+
+            <button type="submit">Pagar</button>
+        </form>
+    </div>
+</div>
+
+<!-- Mensaje Éxito -->
+<div id="mensajeExito" class="mensaje-exito">
+    <p>✅ ¡Venta exitosa!</p>
+    <p id="detalleVenta"></p>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const botonesComprar = document.querySelectorAll(".game button");
+        const modal = document.getElementById("formularioPago");
+        const cerrar = document.querySelector(".cerrar");
+        const juegoSeleccionado = document.getElementById("juegoSeleccionado");
+        const pagoForm = document.getElementById("pagoForm");
+        const mensajeExito = document.getElementById("mensajeExito");
+        const detalleVenta = document.getElementById("detalleVenta");
+    
+        botonesComprar.forEach(boton => {
+            boton.addEventListener("click", (e) => {
+                const gameCard = e.target.closest(".game");
+                const nombreJuego = gameCard.querySelector("p").textContent;
+                juegoSeleccionado.value = nombreJuego;
+                modal.style.display = "block";
+            });
+        });
+    
+        cerrar.addEventListener("click", () => {
+            modal.style.display = "none";
+        });
+    
+        pagoForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const juego = juegoSeleccionado.value;
+            const cantidad = document.getElementById("cantidad").value;
+            const metodo = document.querySelector('input[name="metodo"]:checked').value;
+    
+            modal.style.display = "none";
+            detalleVenta.textContent = `Juego: ${juego} | Cantidad: ${cantidad} | Pago con: ${metodo}`;
+            mensajeExito.style.display = "block";
+    
+            setTimeout(() => {
+                mensajeExito.style.display = "none";
+            }, 4000);
+        });
+    
+        // Cierra si haces clic fuera del contenido
+        window.addEventListener("click", (e) => {
+            if (e.target == modal) {
+                modal.style.display = "none";
+            }
+        });
+    });
+    </script>
+    
+</body>
+</html>

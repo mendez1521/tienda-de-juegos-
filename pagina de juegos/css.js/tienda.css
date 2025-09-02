@@ -1,0 +1,259 @@
+/* Estilos Generales */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #2C3E50;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sección de Tienda */
+.tienda-section {
+    padding: 40px;
+    text-align: center;
+}
+
+.tienda-section h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.game {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.game:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.game img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.game h3 {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+.game .price {
+    color: #FFD700;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.game button {
+    background-color: #FFD700;
+    color: #000;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.game button:hover {
+    background-color: #ffc400;
+}
+
+/* Métodos de Pago */
+.payment-methods {
+    padding: 40px;
+    text-align: center;
+    background-color: #1f1f1f;
+}
+
+.payment-methods h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.payment-methods .methods {
+    font-size: 40px;
+    margin: 20px 0;
+    color: #FFD700;
+}
+
+.payment-methods p {
+    font-size: 16px;
+    color: #ccc;
+}
+
+/* Beneficios */
+.benefits {
+    padding: 40px;
+    text-align: center;
+}
+
+.benefits h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.benefits ul {
+    list-style: none;
+    padding: 0;
+}
+
+.benefits li {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.benefits i {
+    margin-right: 10px;
+    color: #FFD700;
+}
+
+/* Modal de Compra */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-contenido {
+    background: linear-gradient(145deg, #ffffff, #eaeaea);
+    color: #333;
+    margin: auto;
+    padding: 25px 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 380px;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    position: relative;
+    font-family: 'Segoe UI', sans-serif;
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-contenido h2 {
+    margin-top: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #222;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-contenido label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+.modal-contenido input[type="text"],
+.modal-contenido select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #fff;
+    color: #333;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.modal-contenido input[type="text"]:focus,
+.modal-contenido select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.modal-contenido input[type="radio"] {
+    margin-right: 8px;
+}
+
+.modal-contenido .pago-metodo {
+    margin-bottom: 15px;
+}
+
+.modal-contenido button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.modal-contenido button:hover {
+    background-color: #0056b3;
+}
+
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s ease-in-out;
+}
+
+.cerrar:hover {
+    color: #000;
+}
+
+/* Mensaje de Éxito */
+.mensaje-exito {
+    display: none;
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    z-index: 10000;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Xbox Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f0f0f;
+            color: #fff;
+        }
+
+        header {
+            background-color: #1a1a1a;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #00ff00;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00ff00;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #1c1c1c;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+
+        .container h2 {
+            color: #00ff00;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, textarea {
+            padding: 10px;
+            background-color: #2a2a2a;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #00ff00;
+            color: #000;
+            font-weight: bold;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #00cc00;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .contact-info i {
+            color: #00ff00;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fa-solid fa-gamepad"></i> Xbox Store</div>
+        <nav>
+            <ul>
+                <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="tienda.html"><i class="fa-solid fa-store"></i> Tienda</a></li>
+                <li><a href="Xbox.html"><i class="fa-brands fa-xbox"></i> Xbox</a></li>
+                <li><a href="Tarjetas de Regalo.html"><i class="fa-solid fa-gift"></i> Regalos</a></li>
+                <li><a href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+                <li><a href="ayuda.html"><i class="fa-solid fa-circle-info"></i> Ayuda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2><i class="fa-solid fa-envelope-open-text"></i> Contáctanos</h2>
+        <form>
+            <label for="nombre"><i class="fa-solid fa-user"></i> Nombre completo:</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="email"><i class="fa-solid fa-at"></i> Correo electrónico:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="mensaje"><i class="fa-solid fa-comment-dots"></i> Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+            <button type="submit"><i class="fa-solid fa-paper-plane"></i> Enviar mensaje</button>
+        </form>
+
+        <div class="contact-info">
+            <p><i class="fa-solid fa-location-dot"></i> Dirección: Av. Gamer #45, Zona Xbox, República Dominicana</p>
+            <p><i class="fa-solid fa-phone"></i> Teléfono: 876</p>
+            <p><i class="fa-solid fa-clock"></i> Horario: Lunes a Viernes de 9:00 AM a 6:00 PM</p>
+        </div>
+    </main>
+
+</body>
+</html>

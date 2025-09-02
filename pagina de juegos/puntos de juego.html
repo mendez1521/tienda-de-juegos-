@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Puntos de Juegos</title>
+  <link rel="stylesheet" href="css.js/inicio.css" />
+  <link rel="stylesheet" href="css.js/puntos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo"><i class="fa-solid fa-gamepad"></i> Juegos</div>
+      <ul>
+        <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+        <li><a href="tienda.html"><i class="fa-solid fa-store"></i> Tienda</a></li>
+        <li><a href="Tarjetas de Regalo.html"><i class="fa-solid fa-gift"></i> Regalos</a></li>
+        <li><a href="puntos de juego.html"><i class="fa-solid fa-coins"></i> Puntos</a></li>
+        <li><a href="Xbox.html"><i class="fa-brands fa-xbox"></i> Xbox</a></li>
+         <li><a href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+                <li><a href="ayuda.html"><i class="fa-solid fa-circle-info"></i> Ayuda</a></li>
+      </ul>
+      <div class="search">
+        <input type="text" placeholder="Buscar juegos..." />
+      </div>
+      <div class="login">
+        <a href="#">Iniciar Sesión / Registro</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="puntos-section">
+      <h2><i class="fa-solid fa-star"></i> Puntos de Juegos</h2>
+      <p>Acumula puntos con cada compra y canjéalos por juegos y recompensas exclusivas.</p>
+
+      <div class="rewards-grid">
+        <div class="reward-card">
+          <i class="fa-solid fa-gamepad reward-icon"></i>
+          <img src="img/puntos23.webp" alt="Juego Gratis" />
+          <p>Canjea 500 puntos por un juego gratis</p>
+          <button onclick="openModal('Juego Gratis')">Canjear</button>
+        </div>
+        <div class="reward-card">
+          <i class="fa-solid fa-box-open reward-icon"></i>
+          <img src="img/fortnite-caballero.webp" alt="DLC Gratis" />
+          <p>Canjea 300 puntos por DLCs exclusivos</p>
+          <button onclick="openModal('DLC Exclusivo')">Canjear</button>
+        </div>
+        <div class="reward-card">
+          <i class="fa-solid fa-user-ninja reward-icon"></i>
+          <img src="img/puntos.webp" alt="Skin Exclusiva" />
+          <p>Canjea 200 puntos por skins exclusivas</p>
+          <button onclick="openModal('Skin Exclusiva')">Canjear</button>
+        </div>
+        <div class="reward-card">
+          <i class="fa-solid fa-face-smile reward-icon"></i>
+          <img src="img/Fortnite-discord-reward-968x544.webp" alt="Avatar Exclusivo" />
+          <p>Canjea 100 puntos por avatares personalizados</p>
+          <button onclick="openModal('Avatar Exclusivo')">Canjear</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de pago/canje -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modal-title">Canjeo</h3>
+      <form id="payment-form">
+        <label for="username">Usuario:</label>
+        <input type="text" id="username" placeholder="Tu nombre de usuario" required />
+        
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" placeholder="Correo para confirmar canje" required />
+        
+        <label for="method">Método de Canje:</label>
+        <select id="method" required>
+          <option value="">Selecciona...</option>
+          <option value="puntos">Usar Puntos</option>
+          <option value="tarjeta">Pagar con Tarjeta</option>
+        </select>
+
+        <button type="submit">Confirmar Canjeo</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openModal(rewardName) {
+      document.getElementById('modal').style.display = 'block';
+      document.getElementById('modal-title').textContent = `Canjear: ${rewardName}`;
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    document.getElementById('payment-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert("¡Canjeo confirmado! Gracias por usar tus puntos.");
+      closeModal();
+    });
+
+    window.onclick = function(event) {
+      if (event.target == document.getElementById('modal')) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
